@@ -10,7 +10,7 @@ Složka `plugins/` vedle tohoto souboru se nahrává do kořene serveru tak, jak
 | Soubor | K čemu |
 |---|---|
 | `plugins/ajParkour-3.0.0.jar` | nový plugin |
-| `plugins/ajParkour/positions.yml` | aréna `parkour` se stejnými souřadnicemi jako dosud |
+| `plugins/ajParkour/positions.yml` | aréna `parkour`, proti dosavadní rozšířená na západ (x −121 až −56 místo −88 až −56) a s limitem 50 hráčů místo 20 |
 | `plugins/DecentHolograms/holograms/parkourleaderboard.yml` | hologram přepnutý na placeholdery `ajpk_*` |
 
 Ostatní soubory (`config.yml`, `messages.yml`, `blocks.yml`, `jumps.yml`, `rewards.yml`, `parkour.db`) si plugin při prvním startu vytvoří sám. Výchozí hodnoty odpovídají tomu, co na lobby běželo 28. 11. 2026, texty jsou česky.
@@ -61,6 +61,7 @@ Ostatní soubory (`config.yml`, `messages.yml`, `blocks.yml`, `jumps.yml`, `rewa
 - Při shodě skóre vyhrává kratší čas, pak dřívější dosažení.
 - AFK hráč je po 60 sekundách ze hry vyřazen (dřív to kvůli chybě nefungovalo).
 - Bod se počítá jen při doskoku na blok nebo nad něj, ne při průletu pod ním.
+- Aréna je dvakrát širší (66 × 35 × 75 bloků) a pustí najednou 50 hráčů místo 20. Bloky se nepokládají do dráhy cizího ani vlastního skoku.
 - Nové placeholdery, `<p>` je `daily`, `weekly` nebo `monthly`:
   `%ajpk_<p>_top_name_N%`, `%ajpk_<p>_top_score_N%`, `%ajpk_<p>_top_time_N%`, `%ajpk_<p>_highscore%`.
   Původní `%ajpk_stats_*%`, `%ajpk_current%` a `%ajpk_jumping%` fungují dál.

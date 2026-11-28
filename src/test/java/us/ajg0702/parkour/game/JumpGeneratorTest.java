@@ -20,8 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class JumpGeneratorTest {
 
-    /** The production area on the lobby: 33 x 35 x 75 blocks. */
-    private static final Bounds AREA = Bounds.of(-88, 150, -52, -56, 116, 22);
+    /** The production area on the lobby: 66 x 35 x 75 blocks. */
+    private static final Bounds AREA = Bounds.of(-121, 150, -52, -56, 116, 22);
     private static final BlockView EMPTY = (x, y, z) -> true;
 
     private static int horizontal(Pos a, Pos b) {
