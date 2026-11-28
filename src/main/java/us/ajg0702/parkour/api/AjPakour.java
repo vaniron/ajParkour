@@ -1,38 +1,30 @@
 package us.ajg0702.parkour.api;
 
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+import us.ajg0702.parkour.AjParkourPlugin;
+import us.ajg0702.parkour.game.GameManager;
+import us.ajg0702.parkour.stats.StatsService;
 
-import us.ajg0702.parkour.game.Manager;
-import us.ajg0702.parkour.Main;
-import us.ajg0702.parkour.Scores;
+/** Entry point for other plugins. The class keeps its historical (misspelled) name. */
+public final class AjPakour {
 
-public class AjPakour {
-	
-	/**
-	 * Gets the parkour manager
-	 * @return The instance of the parkour manager
-	 */
-	public static Manager getManager() {
-		return Manager.getInstance();
-	}
-	
-	
-	/**
-	 * Checks if a player is in the parkour
-	 * @param ply The player
-	 * @return A boolean. True if they are in parkour, false if they are not.
-	 */
-	public static boolean playerInParkour(Player ply) {
-		return Manager.getInstance().getPlayer(ply) != null;
-	}
+    private AjPakour() {
+    }
 
-	/**
-	* Gets the score manager
-	* @return The score manager. Can be used to get/set player scores.
-	*/
-	public static Scores getScoreManager() {
-		return ((Main)Bukkit.getPluginManager().getPlugin("ajParkour")).scores;
-	}
-	
+    private static AjParkourPlugin plugin() {
+        return JavaPlugin.getPlugin(AjParkourPlugin.class);
+    }
+
+    public static GameManager getManager() {
+        return plugin().games();
+    }
+
+    public static boolean playerInParkour(Player player) {
+        return plugin().games().inParkour(player);
+    }
+
+    public static StatsService getStats() {
+        return plugin().stats();
+    }
 }

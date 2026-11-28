@@ -1,26 +1,21 @@
 package us.ajg0702.parkour.game;
 
-/**
- * The difficulty of a {@link us.ajg0702.parkour.game.PkArea PkArea}.
- * @author ajgeiss0702
- *
- */
+import java.util.Locale;
+
+/** Difficulty of an area. BALANCED starts easy and gets harder as the score grows. */
 public enum Difficulty {
-	EASY, MEDIUM, HARD, EXPERT, BALANCED;
+    EASY, MEDIUM, HARD, EXPERT, BALANCED;
 
-	private int min = 1;
-	private int max = 1;
+    public String key() {
+        return name().toLowerCase(Locale.ROOT);
+    }
 
-	public int getMin() {
-		return min;
-	}
-	public int getMax() {
-		return max;
-	}
-	public void setMin(int m) {
-		min = m;
-	}
-	public void setMax(int m) {
-		max = m;
-	}
+    public static Difficulty parse(String raw) {
+        if (raw == null) return null;
+        try {
+            return valueOf(raw.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
 }

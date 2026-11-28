@@ -5,41 +5,32 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
-/**
- * The event called before the player starts the parkour. If canceled it will just not start parkour. No messages or anything.
- */
+/** Called before a player starts parkour. Cancel it to keep the game from starting. */
 public class PrePlayerStartParkourEvent extends Event implements Cancellable {
-	private boolean isCancelled;
-
-	private final Player ply;
-    public PrePlayerStartParkourEvent(Player p) {
-        this.ply = p;
-    }
-    
-    /**
-     * Get the player that is going to start parkour
-     * @return The player that is going to start parkour
-     */
-    public Player getPlayer() {
-    	return ply;
-    }
-
-    /**
-     * Checks if the event has been canceled
-     */
-    public boolean isCancelled() {
-        return this.isCancelled;
-    }
-
-    /**
-     * Set if the event should be canceled or not
-     */
-    public void setCancelled(boolean isCancelled) {
-        this.isCancelled = isCancelled;
-    }
-
     private static final HandlerList HANDLERS = new HandlerList();
 
+    private final Player player;
+    private boolean cancelled;
+
+    public PrePlayerStartParkourEvent(Player player) {
+        this.player = player;
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    @Override
+    public boolean isCancelled() {
+        return cancelled;
+    }
+
+    @Override
+    public void setCancelled(boolean cancelled) {
+        this.cancelled = cancelled;
+    }
+
+    @Override
     public HandlerList getHandlers() {
         return HANDLERS;
     }

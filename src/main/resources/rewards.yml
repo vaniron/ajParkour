@@ -1,0 +1,31 @@
+# Odměny za dosažené skóre.
+#
+# intervals:  každých N skoků (klíč je N)
+# exceptions: přesně při daném skóre (klíč je skóre; "10-vip" dovolí víc odměn pro stejné skóre)
+# specials:   start hry, konec hry a překonání rekordu serveru
+#
+# U intervals a exceptions jde nastavit:
+#   message:          zpráva hráči, {SCORE} = skóre
+#   commands:         seznam příkazů; {PLAYER} a {SCORE} se doplní, "[p] příkaz" spustí příkaz jako hráč
+#   areas:            'arena1,arena2' = jen v těchto arénách, '!arena' = všude kromě ní
+#   permission:       'nějaké.oprávnění' = jen s ním, '!nějaké.oprávnění' = jen bez něj
+# Jen u exceptions:
+#   first-time-only:  jen když hráč tohoto skóre ještě nikdy nedosáhl
+#   cooldown:         počet sekund, než může hráč odměnu dostat znovu (přežije restart)
+
+intervals:
+  '10':
+    message: '&aCongrats! &7You got to {SCORE}'
+exceptions:
+  '1':
+    message: '&a&lCongrats, you made a jump!'
+    first-time-only: true
+specials:
+  beat-server-record:
+    message: '&a&lCongrats!&r&7 You reached the server high score!'
+  start:
+    message: ''
+    commands: []
+  end:
+    message: ''
+    commands: []

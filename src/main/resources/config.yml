@@ -1,113 +1,66 @@
-# Don't change this please
-config-version: 5
+# ajParkour 3 – nastavení pro Pokeland lobby.
+# Po úpravě stačí /ajpk reload config, pokud u volby není napsáno jinak.
 
-# The method to fill multiple multiple parkour areas.
-# If you only have one, this option is ignored.
-#  Default: lowest
-area-selection: lowest
-
-# Whether to pick a random block each jump, or a random block at the start.
-#  Options: 'each' or 'start'.
-#  Default: each
+# Vybírat náhodný blok při každém skoku ('each'), nebo jeden na celou hru ('start')?
+# Týká se jen hráčů, kteří si ve výběru bloků nezvolili vlastní.
 random-block-selection: each
 
-# This is the item to show in the selector GUI to represent the random block mode.
-#  Default: VINE
+# Položka, která ve výběru bloků představuje "náhodné bloky".
 random-item: VINE
 
-# This is the sound to play when a player makes a jump.
-# Here is a list for the latest spigot version: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html (the list starts below the orange box that says Enum Constants)
-#  Default: ENTITY_CHICKEN_EGG
+# Zvuky. Názvy podle https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html, NONE = žádný.
 jump-sound: ENTITY_CHICKEN_EGG
-
-# The amount of players to show in /ajParkour top
-#  Default: 10
-top-shown: 10
-
-# The number of extra blocks to place ahead of the next jump.
-#  Default: 1
-jumps-ahead: 1
-
-# The sound to play when a player starts parkour. See jump-sound for more info.
-#  Default: NONE
 start-sound: NONE
-
-#The sound to play when a player falls. See jump-sound for more info.
-# Default: NONE
 end-sound: NONE
 
-# The number of particles to spawn when a new block is placed.
-#  Default: 25
+# Částice u nově položeného bloku (NONE = žádné) a jejich počet.
+new-block-particle: CLOUD
 particle-count: 10
 
-# When to execute the reward commands.
-#  Options: 'earned', 'after'
-#  Default: 'earned'
+# Kolik hráčů ukáže /ajpk top.
+top-shown: 10
+
+# Kolik bloků navíc je vidět před dalším skokem.
+jumps-ahead: 1
+
+# Kdy spustit příkazy z rewards.yml: 'earned' = hned, 'after' = až po skončení hry.
+# Při zapnutém parkour-inventory nech 'after', jinak hráč o darované věci přijde.
 execute-reward-commands: after
 
-# If this is true, the player's inventory will be cleared while on the parkour, and reset after.
-# NOTICE: If one of your reward commands gives items, you need to set execute-reward-commands to 'after' or else they will lose the items.
-#  Default: false
+# Během parkuru hráči uschovat inventář a po skončení ho vrátit.
 parkour-inventory: true
 
-# If a world is listed here, the /ajParkour start command will not be usable from that world.
-# World names are separated by commas (without spaces) and are case-sensitive!
-#  Example: 'disabledWorld1,disabledWorld2'
-start-disabled-worlds: disabledWorld1,disabledWorld2
-
-# How long, in seconds, after a player doesn't move should we kick them from the parkour?
-# Set to -1 to disable
-#  Default: 60
-kick-time: 60
-
-# Should we notify people with the permission ajparkour.update that an update is available?
-# They will then be able to download it using /ajParkour update
-#  Default: true
-notify-update: true
-
-# Should the score we tell the player to beat be per-area or global?
-# For example, if this is true and the player got 30 on another area but only 10 on this one, they will be told to beat their record of 10.
-#  Default: false
-begin-score-per-area: false
-
-# Should the portals be disabled?
-# If your server is lagging from this plugin without many people on parkour, try disabling this.
-# REQUIRES SERVER RESTART (not just config reload)
-#  Default: true
-enable-portals: true
-
-# Should we use a more optimized method to look if players are at a portal?
-# It may require the player to be in the block for a little longer
-# Enable this if you have a lot of people on your server and are experiencing lag.
-#  Default: true
-faster-portals: true
-
-# Should the updater be enabled?
-# If this is disabled, the plugin will not attempt to check for updates, and you will have to download new updates manually
-# Requires a restart
-#  Default: true
-enable-updater: true
-
-# Should we apply faster-portals to the afk detections?
-#  Default: true
-faster-afk-detection: true
-
-# The particle to use when a new block is placed.
-# See the list of particles here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Particle.html
-#  Default: CLOUD
-new-block-particle: CLOUD
-
-# Should we enable the block selector item in the parkour inventory?
-# If this is disabled, the parkour inventory will just be blank
-#  Default: true
+# Dát hráči do uschovaného inventáře truhlu, která otevírá výběr bloků?
 enable-block-selector-item: true
-
-# Should we require the player to have the ajparkour.selector permission to get the block selector item?
-# (for the parkour inventory)
-#  Default: false
+# Dostane ji jen hráč s oprávněním ajparkour.selector?
 require-permission-for-block-selector-item: false
 
+# Světy, ze kterých nejde spustit /ajpk start. Odděluj čárkou.
+start-disabled-worlds: ''
 
-# Some things that can help look for issues in the plugin
-#  Default: false
+# Po kolika sekundách bez pohybu hru ukončit. 0 nebo méně = nikdy.
+kick-time: 60
+
+# Porovnávat při startu a u hlášky o rekordu skóre jen s rekordem v dané aréně (true),
+# nebo s celkovým rekordem hráče (false)?
+begin-score-per-area: false
+
+# Portály: bloky, do kterých stačí vejít a parkur začne (/ajpk portals).
+enable-portals: true
+
+# Denní, týdenní a měsíční žebříčky.
+# Den začíná o půlnoci, měsíc prvního. Týden začíná v tento den (MONDAY až SUNDAY).
+# Změna se projeví po restartu.
+weekly-reset-day: MONDAY
+
+# Časové pásmo pro hranice dne, např. Europe/Prague. Prázdné = pásmo serveru.
+# Změna se projeví po restartu.
+timezone: ''
+
+# Kolik dní uchovávat jednotlivé běhy (z nich se počítají žebříčky za období).
+# Nejméně 32, aby měl měsíční žebříček z čeho počítat; 0 = nemazat nikdy.
+# Celkové rekordy se nemažou nikdy.
+run-history-days: 60
+
+# Každou sekundu obkreslí arény částicemi. Jen pro nastavování.
 debug: false

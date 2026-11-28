@@ -1,0 +1,110 @@
+location: world:-13.500:53.000:29.500
+enabled: true
+display-range: 48
+update-range: 48
+update-interval: 20
+facing: 0.0
+down-origin: false
+pages:
+- lines:
+  - content: <#4bc0f7>&lTOP PARKUR SKÓRE
+    height: 0.3
+  - content: '&fAktualizace každý den'
+    height: 0.3
+  - content: '&r'
+    height: 0.3
+  - content: <#4bc0f7>➊ &f%ajpk_daily_top_name_1% &8- <#4bc0f7>%ajpk_daily_top_score_1%
+    height: 0.3
+  - content: <#4bc0f7>➋ &f%ajpk_daily_top_name_2% &8- <#4bc0f7>%ajpk_daily_top_score_2%
+    height: 0.3
+  - content: <#4bc0f7>➌ &f%ajpk_daily_top_name_3% &8- <#4bc0f7>%ajpk_daily_top_score_3%
+    height: 0.3
+  - content: <#4bc0f7>➍ &f%ajpk_daily_top_name_4% &8- <#4bc0f7>%ajpk_daily_top_score_4%
+    height: 0.3
+  - content: <#4bc0f7>➎ &f%ajpk_daily_top_name_5% &8- <#4bc0f7>%ajpk_daily_top_score_5%
+    height: 0.3
+  - content: <#4bc0f7>➏ &f%ajpk_daily_top_name_6% &8- <#4bc0f7>%ajpk_daily_top_score_6%
+    height: 0.3
+  - content: <#4bc0f7>➐ &f%ajpk_daily_top_name_7% &8- <#4bc0f7>%ajpk_daily_top_score_7%
+    height: 0.3
+  - content: <#4bc0f7>➑ &f%ajpk_daily_top_name_8% &8- <#4bc0f7>%ajpk_daily_top_score_8%
+    height: 0.3
+  - content: <#4bc0f7>➒ &f%ajpk_daily_top_name_9% &8- <#4bc0f7>%ajpk_daily_top_score_9%
+    height: 0.3
+  - content: <#4bc0f7>➓ &f%ajpk_daily_top_name_10% &8- <#4bc0f7>%ajpk_daily_top_score_10%
+    height: 0.3
+  - content: <#4bc0f7> &n&l▶ Denní&r &fTýdenní Celkové
+    height: 0.3
+  actions:
+    RIGHT:
+    - NEXT_PAGE
+    - SOUND:UI_STONECUTTER_SELECT_RECIPE
+- lines:
+  - content: <#4bc0f7>&lTOP PARKUR SKÓRE
+    height: 0.3
+  - content: '&fAktualizace každý týden'
+    height: 0.3
+  - content: '&r'
+    height: 0.3
+  - content: <#4bc0f7>➊ &f%ajpk_weekly_top_name_1% &8- <#4bc0f7>%ajpk_weekly_top_score_1%
+    height: 0.3
+  - content: <#4bc0f7>➋ &f%ajpk_weekly_top_name_2% &8- <#4bc0f7>%ajpk_weekly_top_score_2%
+    height: 0.3
+  - content: <#4bc0f7>➌ &f%ajpk_weekly_top_name_3% &8- <#4bc0f7>%ajpk_weekly_top_score_3%
+    height: 0.3
+  - content: <#4bc0f7>➍ &f%ajpk_weekly_top_name_4% &8- <#4bc0f7>%ajpk_weekly_top_score_4%
+    height: 0.3
+  - content: <#4bc0f7>➎ &f%ajpk_weekly_top_name_5% &8- <#4bc0f7>%ajpk_weekly_top_score_5%
+    height: 0.3
+  - content: <#4bc0f7>➏ &f%ajpk_weekly_top_name_6% &8- <#4bc0f7>%ajpk_weekly_top_score_6%
+    height: 0.3
+  - content: <#4bc0f7>➐ &f%ajpk_weekly_top_name_7% &8- <#4bc0f7>%ajpk_weekly_top_score_7%
+    height: 0.3
+  - content: <#4bc0f7>➑ &f%ajpk_weekly_top_name_8% &8- <#4bc0f7>%ajpk_weekly_top_score_8%
+    height: 0.3
+  - content: <#4bc0f7>➒ &f%ajpk_weekly_top_name_9% &8- <#4bc0f7>%ajpk_weekly_top_score_9%
+    height: 0.3
+  - content: <#4bc0f7>➓ &f%ajpk_weekly_top_name_10% &8- <#4bc0f7>%ajpk_weekly_top_score_10%
+    height: 0.3
+  - content: '&fDenní <#4bc0f7>&n&lTýdenní&r Celkové'
+    height: 0.3
+  actions:
+    LEFT:
+    - PREV_PAGE
+    - SOUND:UI_STONECUTTER_SELECT_RECIPE
+    RIGHT:
+    - NEXT_PAGE
+    - SOUND:UI_STONECUTTER_SELECT_RECIPE
+- lines:
+  - content: <#4bc0f7>&lTOP PARKUR SKÓRE
+    height: 0.3
+  - content: '&fRekordy všech dob'
+    height: 0.3
+  - content: '&r'
+    height: 0.3
+  - content: <#4bc0f7>➊ &f%ajpk_stats_top_name_1% &8- <#4bc0f7>%ajpk_stats_top_score_1%
+    height: 0.3
+  - content: <#4bc0f7>➋ &f%ajpk_stats_top_name_2% &8- <#4bc0f7>%ajpk_stats_top_score_2%
+    height: 0.3
+  - content: <#4bc0f7>➌ &f%ajpk_stats_top_name_3% &8- <#4bc0f7>%ajpk_stats_top_score_3%
+    height: 0.3
+  - content: <#4bc0f7>➍ &f%ajpk_stats_top_name_4% &8- <#4bc0f7>%ajpk_stats_top_score_4%
+    height: 0.3
+  - content: <#4bc0f7>➎ &f%ajpk_stats_top_name_5% &8- <#4bc0f7>%ajpk_stats_top_score_5%
+    height: 0.3
+  - content: <#4bc0f7>➏ &f%ajpk_stats_top_name_6% &8- <#4bc0f7>%ajpk_stats_top_score_6%
+    height: 0.3
+  - content: <#4bc0f7>➐ &f%ajpk_stats_top_name_7% &8- <#4bc0f7>%ajpk_stats_top_score_7%
+    height: 0.3
+  - content: <#4bc0f7>➑ &f%ajpk_stats_top_name_8% &8- <#4bc0f7>%ajpk_stats_top_score_8%
+    height: 0.3
+  - content: <#4bc0f7>➒ &f%ajpk_stats_top_name_9% &8- <#4bc0f7>%ajpk_stats_top_score_9%
+    height: 0.3
+  - content: <#4bc0f7>➓ &f%ajpk_stats_top_name_10% &8- <#4bc0f7>%ajpk_stats_top_score_10%
+    height: 0.3
+  - content: '&fDenní Týdenní <#4bc0f7>&n&lCelkové ◀&r'
+    height: 0.3
+  actions:
+    LEFT:
+    - PREV_PAGE
+    - SOUND:UI_STONECUTTER_SELECT_RECIPE

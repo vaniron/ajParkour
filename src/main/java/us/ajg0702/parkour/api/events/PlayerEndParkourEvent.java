@@ -4,40 +4,33 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
-/**
- * Event called when a player falls or gets kicked from the parkour
- *
- */
+/** Called when a player's game ends: they fell, were removed, left, or the server is stopping. */
 public class PlayerEndParkourEvent extends Event {
-	private static final HandlerList HANDLERS = new HandlerList();
+    private static final HandlerList HANDLERS = new HandlerList();
 
+    private final Player player;
+    private final int fallScore;
+
+    public PlayerEndParkourEvent(Player player, int fallScore) {
+        this.player = player;
+        this.fallScore = fallScore;
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    /** The score the player finished with. */
+    public int getFallScore() {
+        return fallScore;
+    }
+
+    @Override
     public HandlerList getHandlers() {
         return HANDLERS;
     }
 
     public static HandlerList getHandlerList() {
         return HANDLERS;
-    }
-    Player ply;
-    int fallscore;
-    public PlayerEndParkourEvent(Player p, int fallscore) {
-    	this.ply = p;
-    	this.fallscore = fallscore;
-    }
-    
-    /**
-     * Gets the player that fell
-     * @return The player that fell
-     */
-    public Player getPlayer() {
-    	return ply;
-    }
-    
-    /**
-     * Gets the score the player was at when they fell
-     * @return The score they were at when they fell
-     */
-    public int getFallScore() {
-    	return fallscore;
     }
 }

@@ -1,0 +1,205 @@
+# Texty pluginu ajParkour. Po úpravě stačí /ajpk reload messages.
+# Chybějící zpráva se vezme z výchozího souboru v pluginu.
+# Barvy se píší se znakem &, PlaceholderAPI placeholdery se dosadí.
+
+prefix: ''
+alreadyin: '&cUž jsi v parkuru!'
+noperm: '&cNemáš oprávnění to udělat!'
+not-from-console: '&cTento příkaz nelze spustit z konzole!'
+numberformatexception: '&cTo není platné číslo!'
+couldnt-find-player: '&cNelze najít hráče {PLAYER}'
+disabledworld: '&cNemůžeš začít parkur z tohoto světa!'
+areafull: '&cNelze spustit parkur, protože aréna je plná! &7Zkus to znovu později.'
+nobodys-played-yet: '&cNikdo ještě nehrál parkur!'
+
+start:
+  score: '&aZačal jsi parkur! &7Zkus překonat svůj nejlepší výsledek &r{SCORE}&7!'
+  first: '&aZačal jsi parkur!'
+  no-area-player: '&cNebyla nalezena žádná aréna nebo hráč s názvem ''{INPUT}''!'
+  unknown-player: '&cNelze najít tohoto hráče!'
+  unknown-area: '&cNelze najít tuto arénu!'
+  started-other: '&aSpustil jsi parkur pro {PLY}!'
+  started-other-area: '&aSpustil jsi parkur pro &l&f{PLY}&r&a v aréně &l&f{AREA}&r&a!'
+
+# Text nad hotbarem během hry. {SCORE} = aktuální skóre, {HIGHSCORE} = rekord hráče.
+score: '&7Skóre &r&l{SCORE}'
+beatrecord: '&aGratuluji!&7 Překonal jsi svůj předchozí výsledek &f{SCORE}&7!'
+beatrecord-ingame: '&aGratuluji! &7Právě jsi překonal svůj nejlepší výsledek! Pokračuj!'
+
+fall:
+  normal: '&cSpadl jsi! &7Tvé skóre bylo &r{SCORE}'
+  force:
+    base: '&cTvá hra parkuru byla ukončena, protože '
+    reasons:
+      teleport: ses teleportoval
+      afk: jsi byl neaktivní (AFK).
+
+block:
+  place: '&cNe!'
+  break: '&cNe!'
+
+list:
+  header: '&9Hráči hrající parkur:'
+  format: '&6{NAME} &7- &e{SCORE} skoků'
+  none: '&7Žádní'
+
+# {TIME} ve formátu doplní délku běhu.
+top:
+  header: '&9Nejlepší skóre:'
+  header-area: '&9Nejlepší skóre pro {AREA}:'
+  header-period: '&9Nejlepší skóre {PERIOD}:'
+  format: '&a{#}. &6{NAME} &e{SCORE} skoků'
+
+periods:
+  daily: dnes
+  weekly: tento týden
+  monthly: tento měsíc
+
+placeholders:
+  stats:
+    no-data: '---'
+    time-format: '{m}m {s}s'
+  current:
+    no-data: '0'
+
+errors:
+  blocknotair:
+    base: '&c&lDošlo k chybě:&r&c Pro další blok není místo!'
+    player: '&6Informuj admina a zkus to později znovu.'
+    admin: '&6Ujisti se, že je oblast parkuru zcela prázdná (vzduch) a že plugin byl
+      správně nastaven podle návodu v /{CMD} setup.'
+  notsetup:
+    base: '&cajParkur ještě nebyl nastaven.'
+    player: '&6Požádej admina, aby ho nastavil!'
+    admin: '&6Pro informace o nastavení použij /{CMD} setup'
+
+reload:
+  usage: '&cPoužití: /{CMD} reload <soubor>&7 Soubory: {POSS}'
+
+reset:
+  usage: '&cPoužití: /{CMD} reset <hráč>'
+  success: '&aSkóre hráče {PLAYER} bylo smazáno.'
+
+blockselector:
+  openedfor: '&aOtevřen výběr bloku pro {PLAYER}'
+
+items:
+  blockselector:
+    name: '&aVýběr bloku'
+
+gui:
+  selector:
+    title: Výběr bloku
+    items:
+      random:
+        title: '&rNáhodné bloky'
+        lore: '&7Vybere náhodný blok.'
+      selected:
+        lore: '&aAktuálně vybráno'
+      nextpage:
+        name: '&a&lDalší stránka'
+      prevpage:
+        name: '&a&lPředchozí stránka'
+
+commands:
+  help:
+    header: '&aajParkur vytvořil &2ajgeiss0702&a!'
+    start: '&6 /{CMD} start &7- &9Spusť parkur!'
+    startarea: '&6 /{CMD} start <arena> &7- &9Spusť parkur v určité aréně.'
+    startothers: '&6 /{CMD} start <hráč> [arena] &7- &9Spusť parkur pro jiného hráče
+      v určité aréně.'
+    top: '&6 /{CMD} top [daily|weekly|monthly] &7- &9Zobraz nejlepší hráče!'
+    list: '&6 /{CMD} list &7- &9Zobraz všechny hráče, kteří právě hrají parkur, a
+      jejich aktuální skóre.'
+    setup: '&6 /{CMD} setup &7- &9Příkazy pro nastavení pluginu. &7(Potřebné oprávnění:
+      ajparkour.setup)'
+    portals: '&6 /{CMD} portals &7- &9Příkazy pro nastavení portálů.'
+    areas: '&6 /{CMD} areas &7- &9Zobraz všechny načtené arény.'
+  setup:
+    header: '&aajParkur&2 příkazy pro nastavení'
+    create: '&6 /{CMD} setup create <název> &7- &9Vytvoř arénu.'
+    pos1: '&6 /{CMD} setup pos1 &7- &9Nastav první pozici.'
+    pos2: '&6 /{CMD} setup pos2 &7- &9Nastav druhou pozici.'
+    we: '&6 /{CMD} setup we &7- &9Vyber první a druhou pozici pomocí WorldEditu.'
+    fallpos: '&6 /{CMD} setup fallpos &7- &9Nastav pozici pádu!'
+    edit: '&6 /{CMD} edit <název> &7- &9Načti existující arénu pro úpravy.'
+    info: '&6 /{CMD} setup info &7- &9Zobraz, které body máš nastavené!'
+    diff: '&6 /{CMD} setup difficulty <obtížnost> &7- &9Nastav obtížnost arény!'
+    max: '&6 /{CMD} setup max <počet> &7- &9Nastav maximální počet hráčů povolených v aréně.'
+    save: '&6 /{CMD} setup save &7- &9Uloží a povolí arénu. (Toto by mělo být provedeno
+      jako poslední.)'
+  portals:
+    header: '&aajParkur&2 příkazy pro portály'
+    list: '&6 /{CMD} portals list &7- &9Zobraz všechny portály.'
+    create: '&6 /{CMD} portals create <název> [aréna] &7- &9Vytvoř portál.'
+    remove: '&6 /{CMD} portals remove <název> &7- &9Odstraň portál.'
+  listareas:
+    header: '&9Načtené parkurové arény:'
+    format: '&7 - &a{NAME} &7Obtížnost: &9{DIFFICULTY}'
+    none: '&7Žádné arény nebyly načteny!'
+
+setup:
+  no-name: '&cMusíš pojmenovat svou arénu!'
+  invalid-name: '&cTento název arény nelze použít.'
+  edit:
+    no-name: '&cZadej název arény, kterou chceš upravit!'
+    loaded: '&aAréna byla načtena pro úpravy! Znovu nastav pozice pomocí /{CMD} setup'
+    no-area: '&cAréna s tímto názvem neexistuje!'
+  need-to-create: '&aMusíš nejdříve vytvořit arénu, než ji můžeš upravovat!'
+  we:
+    not-installed: '&cPro použití tohoto příkazu musíš mít nainstalovaný WorldEdit!&7
+      Zkus použít vestavěné příkazy setup pos1 a pos2.'
+    incomplete-selection: '&cMusíš provést kompletní výběr ve WorldEditu, než tohle
+      uděláš!'
+  created: '&aAréna byla vytvořena a přidána do fronty pro úpravy. Podívej se na &2/ajParkour
+    setup&a pro kroky k jejímu nastavení!'
+  already-creating: '&cAréna je právě nastavována. &aUlož tuto arénu, nebo spusť tento
+    příkaz znovu pro přepsání. (&c&lPOZNÁMKA:&r&c Přepsání vymaže všechna předchozí
+    data arény, která se právě nastavuje!)'
+  info:
+    header: '&6Barvy: &aNastaveno &7Nenastaveno (volitelné) &cNenastaveno (povinné)'
+  set:
+    pos1: '&aPrvní pozice nastavena!'
+    pos2: '&aDruhá pozice nastavena!'
+    fallpos: '&aPozice pádu nastavena!'
+    we: '&aPozice nastaveny!'
+    diff: '&aObtížnost nastavena!'
+    max: '&aMaximální počet hráčů nastaven!'
+  max:
+    need-args: '&cZadej prosím číslo!'
+  diff:
+    not-valid: '&cNeplatná obtížnost! &7Platné obtížnosti jsou &feasy&7, &fmedium&7,
+      &fhard&7, &fexpert&7 a &fbalanced&7.'
+    need-args: |-
+      &cZadej prosím obtížnost! &7Platné obtížnosti jsou &feasy&7, &fmedium&7, &fhard&7, &fexpert&7 a &fbalanced&7.
+      &aVyvážená obtížnost (balanced) způsobí, že se parkur bude ztěžovat, jak hráč dosahuje vyšších skóre.
+  save:
+    not-done: '&cNenastavil jsi všechna povinná nastavení! &7Podívej se na &f/{CMD}
+      setup info&7 pro zobrazení toho, co ti ještě chybí.'
+    success: '&aAréna {NAME} byla uložena a načtena!'
+  area:
+    too-small: |-
+      &cAréna, kterou jsi právě vytvořil, nesplňuje minimální doporučenou velikost 20x20x20!
+      &7Můžeš pokračovat ve vytváření arény, ale měj na paměti, že by mohlo dojít k problémům, například když se hráči budou srážet nebo když parkuru dojde místo!
+      &7Tvoje aréna {l}x{w}x{h} (XxZxY)
+
+areas:
+  remove:
+    help: '&cZadej prosím název arény, kterou chceš odstranit!'
+    cannot-find: '&cNelze najít arénu s tímto názvem!'
+    success: '&aAréna ''{NAME}'' byla odstraněna!'
+
+portals:
+  list:
+    header: '&2Parkurové portály'
+    format:
+      area: '&2{NAME} &7- &a{COORDS} &7- &a{AREA}'
+      no-area: '&2{NAME} &7- &a{COORDS}'
+  create:
+    help: '&cPoužití: /{CMD} portals create <název> [aréna]'
+    success: '&aVytvořen portál s názvem ''{NAME}'' na tvé aktuální pozici!'
+  remove:
+    help: '&cZadej prosím název portálu, který chceš odstranit!'
+    cannot-find: '&cNelze najít portál s tímto názvem! Ujisti se, že jsi ho napsal
+      správně, včetně správných velkých písmen.'
+    success: '&aPortál ''{NAME}'' byl odstraněn!'

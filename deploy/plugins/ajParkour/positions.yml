@@ -1,0 +1,7 @@
+areas:
+  parkour:
+    pos1: world,-88,150,-52,-54.95731,45.86226
+    pos2: world,-56,116,22,161.4103,41.256634
+    fallpos: world,9,50,3,90.32285,1.0459566
+    difficulty: BALANCED
+    max: 20

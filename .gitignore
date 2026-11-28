@@ -1,9 +1,6 @@
-target
-doc
-dependency-reduced-pom.xml
-.idea
-ajParkour.iml
-.settings
 build
 .gradle
+.idea
+*.iml
 .DS_Store
+deploy/plugins/*.jar
