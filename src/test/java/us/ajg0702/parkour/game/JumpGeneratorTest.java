@@ -41,7 +41,7 @@ class JumpGeneratorTest {
             Pos from = AREA.randomPos(rnd);
             int lastDy = 0;
             for (int i = 0; i < 300; i++) {
-                Optional<Pos> next = JumpGenerator.next(from, lastDy, range, rnd.nextFloat() * 360 - 180, AREA, view, List.of(), rnd);
+                Optional<Pos> next = JumpGenerator.next(from, lastDy, range, rnd.nextFloat() * 360 - 180, AREA, view, List.of(), List.of(), rnd);
                 if (next.isEmpty()) break;
                 Pos to = next.get();
 
@@ -72,7 +72,7 @@ class JumpGeneratorTest {
         Pos from = new Pos(-70, 130, -10);
         BlockView wall = (x, y, z) -> x != from.x() + 2;
         for (long seed = 0; seed < 200; seed++) {
-            Pos to = JumpGenerator.next(from, 0, new Range(2, 2), -90, AREA, wall, List.of(), new Random(seed)).orElseThrow();
+            Pos to = JumpGenerator.next(from, 0, new Range(2, 2), -90, AREA, wall, List.of(), List.of(), new Random(seed)).orElseThrow();
             assertNotEquals(from.x() + 2, to.x());
         }
     }
@@ -80,12 +80,67 @@ class JumpGeneratorTest {
     @Test
     void headroomAboveTheBlockMustBeFree() {
         Pos from = new Pos(-70, 130, -10);
-        // ceiling three blocks above the level candidates, everywhere
-        BlockView ceiling = (x, y, z) -> y != from.y() + 3;
+        // ceiling four blocks above the level candidates, over every spot two blocks away
+        BlockView ceiling = (x, y, z) -> y != from.y() + 4 || horizontal(from, new Pos(x, from.y(), z)) != 2;
         for (long seed = 0; seed < 100; seed++) {
-            Pos to = JumpGenerator.next(from, 0, new Range(2, 2), 0, AREA, ceiling, List.of(), new Random(seed)).orElseThrow();
-            assertEquals(from.y() - 1, to.y(), "only the lower candidates have three free blocks above");
+            Pos to = JumpGenerator.next(from, 0, new Range(2, 2), 0, AREA, ceiling, List.of(), List.of(), new Random(seed)).orElseThrow();
+            assertEquals(from.y() - 1, to.y(), "only the lower candidates have four free blocks above");
         }
+    }
+
+    @Test
+    void neverJumpsThroughABlock() {
+        Pos from = new Pos(-70, 130, -10);
+        // a block at head height one step towards +z: every jump that way would run into it
+        Pos obstacle = new Pos(-70, 132, -9);
+        BlockView view = (x, y, z) -> !obstacle.equals(new Pos(x, y, z));
+        for (long seed = 0; seed < 300; seed++) {
+            Pos to = JumpGenerator.next(from, 0, new Range(2, 5), 0, AREA, view, List.of(), List.of(), new Random(seed)).orElseThrow();
+            assertFalse(to.z() > from.z(), "jumped through the obstacle to " + to);
+        }
+    }
+
+    @Test
+    void staysOutOfTheAirAnotherPlayerJumpsThrough() {
+        Pos from = new Pos(-70, 130, -10);
+        // their jump runs along x, three blocks in front of us
+        List<Pos> theirs = List.of(new Pos(-72, 130, -7), new Pos(-68, 130, -7));
+        BlockView view = (x, y, z) -> !theirs.contains(new Pos(x, y, z));
+        int underTheirJump = 0;
+        for (long seed = 0; seed < 2000; seed++) {
+            Pos to = JumpGenerator.next(from, 0, new Range(3, 3), 0, AREA, view, List.of(), List.of(theirs), new Random(seed)).orElseThrow();
+            assertNotEquals(new Pos(-70, 131, -7), to, "block placed where they fly");
+            if (to.x() == -70 && to.z() == -7) underTheirJump++;
+        }
+        assertTrue(underTheirJump > 0, "a block level with theirs or lower is harmless and stays allowed");
+    }
+
+    @Test
+    void doesNotHangLowOverAnotherPlayersBlock() {
+        Pos from = new Pos(-70, 130, -10);
+        // their block is low enough for the spots three and four above it to pass the column check
+        Pos theirs = new Pos(-70, 127, -7);
+        BlockView view = (x, y, z) -> !theirs.equals(new Pos(x, y, z));
+        for (long seed = 0; seed < 500; seed++) {
+            Pos to = JumpGenerator.next(from, 0, new Range(3, 3), 0, AREA, view, List.of(), List.of(List.of(theirs)), new Random(seed)).orElseThrow();
+            assertFalse(to.x() == theirs.x() && to.z() == theirs.z(), "ceiling over their block at " + to);
+        }
+    }
+
+    @Test
+    void doesNotBlockItsOwnEarlierJump() {
+        // our course ran four blocks towards +z; the newest block is the one we generate from
+        List<Pos> own = List.of(new Pos(-70, 130, -14), new Pos(-70, 130, -10));
+        Pos from = own.get(1);
+        BlockView view = (x, y, z) -> !own.contains(new Pos(x, y, z));
+        int backAndLevel = 0;
+        for (long seed = 0; seed < 3000; seed++) {
+            // looking back the way we came, so that turning back is the favoured direction
+            Pos to = JumpGenerator.next(from, 0, new Range(2, 2), 180, AREA, view, own, List.of(), new Random(seed)).orElseThrow();
+            assertNotEquals(new Pos(-70, 131, -12), to, "block placed in the middle of our own jump");
+            if (to.equals(new Pos(-70, 130, -12)) || to.equals(new Pos(-70, 129, -12))) backAndLevel++;
+        }
+        assertTrue(backAndLevel > 0, "a block level with the course or lower stays allowed");
     }
 
     @Test
@@ -94,15 +149,41 @@ class JumpGeneratorTest {
         // nothing may be placed exactly 4 blocks away
         BlockView view = (x, y, z) -> horizontal(from, new Pos(x, from.y(), z)) != 4;
         for (long seed = 0; seed < 50; seed++) {
-            Pos to = JumpGenerator.next(from, 0, new Range(4, 4), 0, AREA, view, List.of(), new Random(seed)).orElseThrow();
+            Pos to = JumpGenerator.next(from, 0, new Range(4, 4), 0, AREA, view, List.of(), List.of(), new Random(seed)).orElseThrow();
             assertNotEquals(4, horizontal(from, to));
+        }
+    }
+
+    @Test
+    void takesALongerJumpRatherThanGivingUp() {
+        Pos from = new Pos(-70, 130, -10);
+        // something under every spot two blocks away, so no block fits there at any height
+        BlockView view = (x, y, z) -> y != from.y() - 1 || horizontal(from, new Pos(x, from.y(), z)) != 2;
+        for (long seed = 0; seed < 50; seed++) {
+            Pos to = JumpGenerator.next(from, 0, new Range(2, 2), 0, AREA, view, List.of(), List.of(), new Random(seed)).orElseThrow();
+            assertEquals(3, horizontal(from, to), "the shortest length that still fits");
+        }
+    }
+
+    @Test
+    void placesAnAwkwardBlockRatherThanEndingTheGame() {
+        // Seen in simulation: we stand one block from the +z wall, our previous block is behind us,
+        // and another player's course runs along the wall right over our head. No direction has
+        // a clear flight path, but the game must go on.
+        List<Pos> own = List.of(new Pos(-83, 132, 19), new Pos(-83, 131, 21));
+        List<Pos> theirs = List.of(new Pos(-86, 133, 21), new Pos(-84, 134, 21), new Pos(-82, 134, 21));
+        BlockView view = (x, y, z) -> !own.contains(new Pos(x, y, z)) && !theirs.contains(new Pos(x, y, z));
+        for (long seed = 0; seed < 50; seed++) {
+            Pos to = JumpGenerator.next(own.get(1), -1, new Range(2, 2), 0, AREA, view, own, List.of(theirs), new Random(seed)).orElseThrow();
+            assertTrue(AREA.contains(to));
+            assertEquals(21, to.z(), "the only free spots are along the wall");
         }
     }
 
     @Test
     void givesUpWhenThereIsNoRoomAtAll() {
         Pos from = new Pos(-70, 130, -10);
-        assertTrue(JumpGenerator.next(from, 0, new Range(2, 5), 0, AREA, (x, y, z) -> false, List.of(), new Random(1)).isEmpty());
+        assertTrue(JumpGenerator.next(from, 0, new Range(2, 5), 0, AREA, (x, y, z) -> false, List.of(), List.of(), new Random(1)).isEmpty());
     }
 
     @Test
@@ -111,7 +192,7 @@ class JumpGeneratorTest {
         Random rnd = new Random(7);
         Pos from = new Pos(3, 102, 3);
         for (int i = 0; i < 200; i++) {
-            Optional<Pos> next = JumpGenerator.next(from, 0, new Range(2, 5), rnd.nextFloat() * 360, small, EMPTY, List.of(), rnd);
+            Optional<Pos> next = JumpGenerator.next(from, 0, new Range(2, 5), rnd.nextFloat() * 360, small, EMPTY, List.of(), List.of(), rnd);
             assertTrue(next.isPresent());
             assertTrue(small.contains(next.get()));
             from = next.get();
@@ -127,8 +208,8 @@ class JumpGeneratorTest {
         int crowded = 0, alone = 0;
         for (long seed = 0; seed < 2000; seed++) {
             // looking towards +z, straight at the other course
-            Pos withOther = JumpGenerator.next(from, 0, new Range(3, 3), 0, AREA, view, List.of(List.of(theirs)), new Random(seed)).orElseThrow();
-            Pos withoutOther = JumpGenerator.next(from, 0, new Range(3, 3), 0, AREA, EMPTY, List.of(), new Random(seed)).orElseThrow();
+            Pos withOther = JumpGenerator.next(from, 0, new Range(3, 3), 0, AREA, view, List.of(), List.of(List.of(theirs)), new Random(seed)).orElseThrow();
+            Pos withoutOther = JumpGenerator.next(from, 0, new Range(3, 3), 0, AREA, EMPTY, List.of(), List.of(), new Random(seed)).orElseThrow();
             assertNotEquals(theirs, withOther);
             if (withOther.z() > from.z()) crowded++;
             if (withoutOther.z() > from.z()) alone++;
@@ -153,7 +234,7 @@ class JumpGeneratorTest {
         int ahead = 0, sideways = 0, back = 0;
         for (long seed = 0; seed < 3000; seed++) {
             // looking towards +z
-            Pos to = JumpGenerator.next(from, 0, new Range(3, 3), 0, AREA, EMPTY, List.of(), new Random(seed)).orElseThrow();
+            Pos to = JumpGenerator.next(from, 0, new Range(3, 3), 0, AREA, EMPTY, List.of(), List.of(), new Random(seed)).orElseThrow();
             if (to.z() > from.z()) ahead++;
             else if (to.z() < from.z()) back++;
             else sideways++;

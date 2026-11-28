@@ -39,7 +39,6 @@ import us.ajg0702.parkour.config.Messages;
 import us.ajg0702.parkour.config.Settings;
 import us.ajg0702.parkour.game.JumpGenerator.Bounds;
 import us.ajg0702.parkour.game.JumpGenerator.Pos;
-import us.ajg0702.parkour.rewards.Rewards;
 import us.ajg0702.parkour.stats.StatsService;
 import us.ajg0702.parkour.stats.StatsService.RunResult;
 import us.ajg0702.parkour.storage.Database;
@@ -53,6 +52,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
 
 /** Runs the games: starting, following the player from block to block, and ending. */
 public final class GameManager implements Listener {
@@ -69,6 +69,8 @@ public final class GameManager implements Listener {
     private static final double REACH = 0.8;
     /** A teleport further than this ends the game. */
     private static final double MAX_TELEPORT = 10;
+    /** How many random starting spots to try before telling the player there is no room. */
+    private static final int START_ATTEMPTS = 5;
 
     private final AjParkourPlugin plugin;
     private final Database db;
@@ -142,18 +144,15 @@ public final class GameManager implements Listener {
             s.fixedBlock = plugin.selector().pick(id, area, random);
         }
 
-        // The course starts at a random spot in the area: the block under the player, the next
-        // goal, and however many extra blocks the config asks to show ahead.
-        Pos from = area.bounds().randomPos(random);
-        for (int i = 0; i < 2 + settings.jumpsAhead(); i++) {
-            Optional<Pos> next = nextJump(s, from);
-            if (next.isEmpty()) {
-                removeBlocks(s);
-                sendNoSpace(player);
-                return StartResult.NO_SPACE;
-            }
-            place(s, next.get());
-            from = next.get();
+        // The block under the player, the next goal, and however many extra blocks the config
+        // asks to show ahead. A cramped corner of a busy area may have no room; another spot will.
+        boolean laidOut = false;
+        for (int attempt = 0; attempt < START_ATTEMPTS && !laidOut; attempt++) {
+            laidOut = layOutCourse(s, 2 + settings.jumpsAhead());
+        }
+        if (!laidOut) {
+            sendNoSpace(player);
+            return StartResult.NO_SPACE;
         }
 
         sessions.put(id, s);
@@ -190,6 +189,21 @@ public final class GameManager implements Listener {
         clearEffects(player);
         Bukkit.getPluginManager().callEvent(new PlayerStartParkourEvent(s));
         return StartResult.STARTED;
+    }
+
+    /** Places the first blocks of a course from a random spot in the area; leaves nothing behind if it fails. */
+    private boolean layOutCourse(Session s, int blocks) {
+        Pos from = s.area.bounds().randomPos(random);
+        for (int i = 0; i < blocks; i++) {
+            Optional<Pos> next = nextJump(s, from);
+            if (next.isEmpty()) {
+                removeBlocks(s);
+                return false;
+            }
+            place(s, next.get());
+            from = next.get();
+        }
+        return true;
     }
 
     private Area leastCrowded(List<Area> areas) {
@@ -233,7 +247,7 @@ public final class GameManager implements Listener {
                 plugin.jumpSettings().range(s.area.difficulty(), s.score),
                 s.player.getLocation().getYaw(), s.area.bounds(),
                 (x, y, z) -> y < minY || y >= maxY || world.getBlockAt(x, y, z).getType().isAir(),
-                others, random);
+                s.jumps, others, random);
     }
 
     private void place(Session s, Pos pos) {
@@ -430,7 +444,12 @@ public final class GameManager implements Listener {
     /** Ends every game. Used while the plugin is disabling, so nothing here may schedule a task. */
     public void endAll() {
         for (Session s : List.copyOf(sessions.values())) {
-            end(s, null);
+            try {
+                end(s, null);
+            } catch (RuntimeException e) {
+                // One player's trouble must not cost everyone after them their score.
+                plugin.getLogger().log(Level.SEVERE, "Could not end the game of " + s.player.getName() + " cleanly", e);
+            }
         }
     }
 
@@ -476,7 +495,7 @@ public final class GameManager implements Listener {
 
         playSound(player, settings.endSound(), player.getLocation());
         if (!s.queuedCommands.isEmpty()) {
-            Rewards.run(s.queuedCommands, player);
+            plugin.rewards().run(s.queuedCommands, player);
         }
         Bukkit.getPluginManager().callEvent(new PlayerEndParkourEvent(player, s.score));
     }

@@ -18,10 +18,12 @@ import us.ajg0702.parkour.game.Area;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
@@ -52,6 +54,8 @@ public final class BlockSelector implements Listener {
 
     private final AjParkourPlugin plugin;
     private List<BlockType> palette = List.of();
+    /** Where each palette block may be used; an empty set means everywhere. */
+    private Map<Material, Set<String>> areasByMaterial = Map.of();
     private List<Material> menuBlocks = List.of();
 
     public BlockSelector(AjParkourPlugin plugin) {
@@ -82,6 +86,20 @@ public final class BlockSelector implements Listener {
         }
         palette = List.copyOf(loaded);
 
+        Map<Material, Set<String>> byMaterial = new EnumMap<>(Material.class);
+        for (BlockType type : loaded) {
+            Set<String> known = byMaterial.get(type.material());
+            if (known == null) {
+                byMaterial.put(type.material(), new HashSet<>(type.areas()));
+            } else if (type.areas().isEmpty() || known.isEmpty()) {
+                // listed once without areas: allowed everywhere
+                known.clear();
+            } else {
+                known.addAll(type.areas());
+            }
+        }
+        areasByMaterial = byMaterial;
+
         Material randomItem = plugin.settings().randomItem();
         List<Material> forMenu = new ArrayList<>();
         for (BlockType type : loaded) {
@@ -100,10 +118,14 @@ public final class BlockSelector implements Listener {
 
     /** The block for a player's next jump: their own choice, or a random one valid for the area. */
     public Material pick(UUID player, Area area, Random random) {
-        Material chosen = chosen(player);
-        if (chosen != null) return chosen;
-
         String areaKey = area.name().toLowerCase(Locale.ROOT);
+        Material chosen = chosen(player);
+        if (chosen != null) {
+            Set<String> areas = areasByMaterial.get(chosen);
+            // a block limited to other areas falls back to random here
+            if (areas.isEmpty() || areas.contains(areaKey)) return chosen;
+        }
+
         List<Material> allowed = new ArrayList<>();
         for (BlockType type : palette) {
             if (type.areas().isEmpty() || type.areas().contains(areaKey)) allowed.add(type.material());
@@ -112,11 +134,15 @@ public final class BlockSelector implements Listener {
         return allowed.get(random.nextInt(allowed.size()));
     }
 
+    /**
+     * The player's own block, or null when they play with random ones. A block that has since
+     * been taken out of blocks.yml no longer counts, so nothing outside the palette is ever placed.
+     */
     private Material chosen(UUID player) {
         String raw = plugin.stats().material(player);
         if (raw == null) return null;
         Material material = Material.matchMaterial(raw);
-        return material != null && material.isBlock() && !material.isAir() ? material : null;
+        return material != null && areasByMaterial.containsKey(material) ? material : null;
     }
 
     public void open(Player player) {

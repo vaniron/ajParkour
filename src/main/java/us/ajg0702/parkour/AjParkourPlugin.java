@@ -88,12 +88,16 @@ public final class AjParkourPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        if (games != null) {
-            getLogger().info("Ending running games and saving scores.");
-            games.endAll();
-        }
-        if (database != null) {
-            database.close();
+        try {
+            if (games != null) {
+                getLogger().info("Ending running games and saving scores.");
+                games.endAll();
+            }
+        } finally {
+            // Whatever happened above, the writes already queued must reach the file.
+            if (database != null) {
+                database.close();
+            }
         }
     }
 

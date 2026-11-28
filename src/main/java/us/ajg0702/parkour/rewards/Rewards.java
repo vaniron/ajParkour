@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
+import java.util.logging.Level;
 
 /**
  * rewards.yml: messages and commands for reaching scores.
@@ -175,8 +176,11 @@ public final class Rewards implements Listener {
         run(fill(end.commands(), e.getFallScore()), player);
     }
 
-    /** Runs reward commands for a player. */
-    public static void run(List<String> commands, Player player) {
+    /**
+     * Runs reward commands for a player. A command that fails is logged and skipped: it belongs to
+     * another plugin and must not stop the game from ending or the remaining commands from running.
+     */
+    public void run(List<String> commands, Player player) {
         for (String raw : commands) {
             if (raw == null) continue;
             String command = raw.trim();
@@ -185,7 +189,11 @@ public final class Rewards implements Listener {
             if (command.startsWith("/")) command = command.substring(1);
             if (command.isEmpty()) continue;
             command = command.replace("{PLAYER}", player.getName());
-            Bukkit.dispatchCommand(asPlayer ? player : Bukkit.getConsoleSender(), command);
+            try {
+                Bukkit.dispatchCommand(asPlayer ? player : Bukkit.getConsoleSender(), command);
+            } catch (RuntimeException e) {
+                plugin.getLogger().log(Level.WARNING, "Reward command failed: /" + command, e);
+            }
         }
     }
 }

@@ -102,7 +102,7 @@ public final class ParkourCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             target = self;
         } else if (args.length == 2) {
-            Player other = Bukkit.getPlayer(args[1]);
+            Player other = Bukkit.getPlayerExact(args[1]);
             if (other != null) {
                 if (!sender.hasPermission("ajparkour.start.others")) {
                     deny(sender);
@@ -128,7 +128,7 @@ public final class ParkourCommand implements CommandExecutor, TabCompleter {
                 deny(sender);
                 return;
             }
-            target = Bukkit.getPlayer(args[1]);
+            target = Bukkit.getPlayerExact(args[1]);
             if (target == null) {
                 sender.sendMessage(msg("start.unknown-player", sender));
                 return;
@@ -215,7 +215,7 @@ public final class ParkourCommand implements CommandExecutor, TabCompleter {
                 deny(sender);
                 return;
             }
-            Player target = Bukkit.getPlayer(args[1]);
+            Player target = Bukkit.getPlayerExact(args[1]);
             if (target == null) {
                 sender.sendMessage(msg("couldnt-find-player", sender).replace("{PLAYER}", args[1]));
                 return;

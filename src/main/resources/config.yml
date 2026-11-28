@@ -53,9 +53,10 @@ enable-portals: true
 # Změna se projeví po restartu.
 weekly-reset-day: MONDAY
 
-# Časové pásmo pro hranice dne, např. Europe/Prague. Prázdné = pásmo serveru.
+# Časové pásmo pro hranice dne. Prázdné = pásmo, ve kterém běží server (na hostingu
+# to bývá UTC, půlnoc by pak vycházela na 1:00 nebo 2:00 našeho času).
 # Změna se projeví po restartu.
-timezone: ''
+timezone: Europe/Prague
 
 # Kolik dní uchovávat jednotlivé běhy (z nich se počítají žebříčky za období).
 # Nejméně 32, aby měl měsíční žebříček z čeho počítat; 0 = nemazat nikdy.
